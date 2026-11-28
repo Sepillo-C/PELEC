@@ -1,0 +1,801 @@
+/* =====================================
+   APP SHELL
+===================================== */
+
+.app-shell {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 45px;
+}
+
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+
+.top-navigation {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+}
+
+.brand-icon i {
+    width: 18px;
+    height: 18px;
+}
+
+.navigation-label,
+.navigation-year {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.main-container {
+    width: 100%;
+    padding: 42px 0 55px;
+}
+
+
+/* =====================================
+   DIRECTORY INTRO
+===================================== */
+
+.directory-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.directory-intro h1 {
+    margin-top: 10px;
+    font-family: var(--font-heading);
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: -0.7px;
+}
+
+.directory-intro p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.total-students {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    padding-left: 28px;
+    border-left: 1px solid var(--border);
+}
+
+.total-number {
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-size: 37px;
+    line-height: 1;
+}
+
+.total-label {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   DIRECTORY TOOLBAR
+===================================== */
+
+.directory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 27px 0 18px;
+}
+
+.toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.toolbar-title h2 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.toolbar-title > span {
+    padding: 4px 8px;
+    background: #ECEEE8;
+    color: #71816F;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.directory-search {
+    width: 310px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.directory-search i {
+    width: 15px;
+    height: 15px;
+    color: #999D93;
+}
+
+.directory-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--dark);
+    font-size: 11px;
+}
+
+.directory-search input::placeholder {
+    color: #A4A69D;
+}
+
+
+/* =====================================
+   STUDENT TABLE
+===================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.student-table {
+    min-width: 900px;
+    display: grid;
+    grid-template-columns: minmax(220px, 1.7fr) 1.1fr 0.9fr 0.8fr 0.8fr 0.8fr 25px;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 21px;
+}
+
+.table-header {
+    min-height: 47px;
+    background: #F8F8F5;
+    border-bottom: 1px solid var(--border);
+    color: #96998F;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.student-row {
+    min-height: 76px;
+    border-bottom: 1px solid #F0F0EB;
+    color: #555A52;
+    font-size: 10px;
+    transition: background 0.18s ease;
+}
+
+.student-row:last-child {
+    border-bottom: none;
+}
+
+.student-row:hover {
+    background: #F8F9F6;
+}
+
+.table-student-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+.table-avatar {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #E9EDE6;
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.table-student-name h3 {
+    overflow: hidden;
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-student-name p {
+    overflow: hidden;
+    margin-top: 4px;
+    color: #999C92;
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.table-id {
+    color: #74796F;
+    font-weight: 600;
+}
+
+.table-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.table-status.enrolled {
+    background: #EAF0E8;
+    color: #526B59;
+}
+
+.table-status.pending {
+    background: #F4EFE5;
+    color: #A17D4D;
+}
+
+.row-arrow {
+    display: grid;
+    place-items: center;
+    color: #A2A69C;
+}
+
+.row-arrow i {
+    width: 16px;
+    height: 16px;
+}
+
+.student-row:hover .row-arrow {
+    color: var(--primary);
+}
+
+
+/* =====================================
+   DIRECTORY EMPTY STATES
+===================================== */
+
+.empty-directory {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.empty-directory i {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: #899888;
+}
+
+.empty-directory h3 {
+    font-size: 13px;
+}
+
+.empty-directory p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.no-results {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.no-results i {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* =====================================
+   DIRECTORY FOOTER
+===================================== */
+
+.directory-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 15px;
+    color: #A0A398;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+
+/* =====================================
+   BACK LINK
+===================================== */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    color: #7D8378;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.back-link i {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* =====================================
+   PROFILE BANNER
+===================================== */
+
+.profile-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 29px 32px;
+    background: #E9EDE6;
+    border: 1px solid #DDE4D9;
+    border-radius: 6px;
+}
+
+.profile-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    min-width: 0;
+}
+
+.large-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 23px;
+}
+
+.profile-heading {
+    min-width: 0;
+}
+
+.profile-heading h1 {
+    margin-top: 7px;
+    color: var(--dark);
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-subtitle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 9px;
+    color: #7B8376;
+    font-size: 10px;
+}
+
+.meta-divider {
+    color: #B2B9AC;
+}
+
+.enrollment-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.enrollment-badge span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.enrollment-badge.enrolled {
+    background: #DCE8D9;
+    color: #526B59;
+}
+
+.enrollment-badge.pending {
+    background: #F2E8D8;
+    color: #9B794C;
+}
+
+
+/* =====================================
+   PROFILE BODY
+===================================== */
+
+.profile-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.profile-main-column,
+.profile-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* =====================================
+   RECORD SECTIONS
+===================================== */
+
+.record-section,
+.side-card {
+    padding: 23px 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.record-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 21px;
+    border-bottom: 1px solid #EEEEEA;
+}
+
+.record-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    background: var(--soft-green);
+    border-radius: 5px;
+    color: var(--primary);
+}
+
+.record-icon i {
+    width: 17px;
+    height: 17px;
+}
+
+.record-heading h2 {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.record-heading p {
+    margin-top: 4px;
+    color: #999C92;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   RECORD GRID
+===================================== */
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+}
+
+.record-field {
+    min-width: 0;
+}
+
+.record-field label,
+.side-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #999C92;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.record-field p,
+.side-field p {
+    color: #353A33;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.full-field {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================
+   SIDE CARDS
+===================================== */
+
+.side-card {
+    padding: 21px;
+}
+
+.side-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 16px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid #EEEEEA;
+}
+
+.side-card-heading i {
+    width: 16px;
+    height: 16px;
+    color: var(--primary);
+}
+
+.side-card-heading h3 {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.side-field {
+    padding: 12px 0;
+    border-bottom: 1px solid #F0F0EC;
+}
+
+.side-field:first-of-type {
+    padding-top: 0;
+}
+
+.side-field:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+
+/* =====================================
+   SITE FOOTER
+===================================== */
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 0 22px;
+    border-top: 1px solid var(--border);
+    color: #A0A398;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .app-shell {
+        padding: 0 28px;
+    }
+
+    .profile-body {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 15px;
+    }
+
+    .profile-banner {
+        padding: 25px;
+    }
+
+    .profile-heading h1 {
+        font-size: 23px;
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .app-shell {
+        padding: 0 20px;
+    }
+
+    .navigation-label {
+        display: none;
+    }
+
+    .profile-body {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-side-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-table {
+        min-width: 850px;
+    }
+
+}
+
+
+@media (max-width: 540px) {
+
+    .app-shell {
+        padding: 0 15px;
+    }
+
+    .top-navigation {
+        height: 62px;
+    }
+
+    .navigation-year {
+        font-size: 8px;
+    }
+
+    .main-container {
+        padding-top: 27px;
+    }
+
+    .directory-intro {
+        align-items: flex-start;
+    }
+
+    .directory-intro h1 {
+        font-size: 29px;
+    }
+
+    .directory-intro p {
+        max-width: 250px;
+        line-height: 1.7;
+    }
+
+    .total-students {
+        padding-left: 13px;
+    }
+
+    .total-number {
+        font-size: 29px;
+    }
+
+    .directory-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .directory-search {
+        width: 100%;
+    }
+
+    .directory-note,
+    .site-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .profile-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .profile-banner-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .profile-heading h1 {
+        font-size: 23px;
+    }
+
+    .profile-side-column {
+        grid-template-columns: 1fr;
+    }
+
+    .record-section {
+        padding: 19px 17px;
+    }
+
+    .record-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .full-field {
+        grid-column: auto;
+    }
+
+}

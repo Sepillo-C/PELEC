@@ -1,0 +1,517 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if selected_student %}
+        {{ selected_student.first_name }} {{ selected_student.last_name }} | PELEC
+    {% else %}
+        Student Directory | PELEC
+    {% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/student_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="app-shell">
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-navigation">
+
+        <a href="{% url 'student_profile:student_list' %}" class="brand">
+            <span class="brand-icon">
+                <i data-lucide="graduation-cap"></i>
+            </span>
+            <span>PELEC</span>
+        </a>
+
+        <div class="navigation-label">
+            ONLINE ENROLLMENT SYSTEM
+        </div>
+
+        <div class="navigation-year">
+            ACADEMIC YEAR 2026–2027
+        </div>
+
+    </header>
+
+
+    {% if selected_student %}
+
+    <!-- ==================================
+         STUDENT PROFILE VIEW
+    =================================== -->
+
+    <main class="main-container">
+
+        <a href="{% url 'student_profile:student_list' %}" class="back-link">
+            <i data-lucide="arrow-left"></i>
+            Back to Student Directory
+        </a>
+
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-banner">
+
+            <div class="profile-banner-content">
+
+                <div class="large-avatar">
+                    {{ selected_student.first_name|slice:":1" }}{{ selected_student.last_name|slice:":1" }}
+                </div>
+
+                <div class="profile-heading">
+
+                    <span class="eyebrow">STUDENT PROFILE</span>
+
+                    <h1>
+                        {{ selected_student.first_name }}
+                        {% if selected_student.middle_name %}
+                            {{ selected_student.middle_name }}
+                        {% endif %}
+                        {{ selected_student.last_name }}
+                        {% if selected_student.suffix %}
+                            {{ selected_student.suffix }}
+                        {% endif %}
+                    </h1>
+
+                    <div class="profile-subtitle">
+                        <span>{{ selected_student.student_id }}</span>
+                        <span class="meta-divider">/</span>
+                        <span>{{ selected_student.grade_level }}</span>
+                        <span class="meta-divider">/</span>
+                        <span>{{ selected_student.section }}</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="enrollment-badge
+                {% if selected_student.enrollment_status == 'Enrolled' %}
+                    enrolled
+                {% else %}
+                    pending
+                {% endif %}
+            ">
+                <span></span>
+                {{ selected_student.enrollment_status }}
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE INFORMATION -->
+        <div class="profile-body">
+
+            <div class="profile-main-column">
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="record-section">
+
+                    <div class="record-heading">
+                        <div class="record-icon">
+                            <i data-lucide="user-round"></i>
+                        </div>
+                        <div>
+                            <h2>Personal Information</h2>
+                            <p>Basic information and personal details</p>
+                        </div>
+                    </div>
+
+                    <div class="record-grid">
+
+                        <div class="record-field">
+                            <label>First Name</label>
+                            <p>{{ selected_student.first_name }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Middle Name</label>
+                            <p>{{ selected_student.middle_name|default:"—" }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Last Name</label>
+                            <p>{{ selected_student.last_name }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Suffix</label>
+                            <p>{{ selected_student.suffix|default:"—" }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Date of Birth</label>
+                            <p>{{ selected_student.birth_date }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Age</label>
+                            <p>{{ selected_student.age }} years old</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Gender</label>
+                            <p>{{ selected_student.gender }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Civil Status</label>
+                            <p>{{ selected_student.civil_status }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Nationality</label>
+                            <p>{{ selected_student.nationality }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Religion</label>
+                            <p>{{ selected_student.religion }}</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTACT INFORMATION -->
+                <section class="record-section">
+
+                    <div class="record-heading">
+                        <div class="record-icon">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <h2>Contact Information</h2>
+                            <p>Contact details and residential address</p>
+                        </div>
+                    </div>
+
+                    <div class="record-grid">
+
+                        <div class="record-field">
+                            <label>Email Address</label>
+                            <p>{{ selected_student.email }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Contact Number</label>
+                            <p>{{ selected_student.contact_number }}</p>
+                        </div>
+
+                        <div class="record-field full-field">
+                            <label>Complete Address</label>
+                            <p>{{ selected_student.address }}</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- EDUCATIONAL BACKGROUND -->
+                <section class="record-section">
+
+                    <div class="record-heading">
+                        <div class="record-icon">
+                            <i data-lucide="school"></i>
+                        </div>
+                        <div>
+                            <h2>Educational Background</h2>
+                            <p>Previous school and academic history</p>
+                        </div>
+                    </div>
+
+                    <div class="record-grid">
+
+                        <div class="record-field full-field">
+                            <label>Previous School</label>
+                            <p>{{ selected_student.previous_school }}</p>
+                        </div>
+
+                        <div class="record-field full-field">
+                            <label>Previous School Address</label>
+                            <p>{{ selected_student.previous_school_address }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>Last Grade Completed</label>
+                            <p>{{ selected_student.last_grade_completed }}</p>
+                        </div>
+
+                        <div class="record-field">
+                            <label>School Year</label>
+                            <p>{{ selected_student.school_year }}</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <aside class="profile-side-column">
+
+                <!-- ENROLLMENT CARD -->
+                <section class="side-card">
+
+                    <div class="side-card-heading">
+                        <i data-lucide="book-open-check"></i>
+                        <h3>Enrollment Details</h3>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Student ID</label>
+                        <p>{{ selected_student.student_id }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Grade Level</label>
+                        <p>{{ selected_student.grade_level }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Strand</label>
+                        <p>{{ selected_student.strand }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Section</label>
+                        <p>{{ selected_student.section }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Date Registered</label>
+                        <p>{{ selected_student.date_registered }}</p>
+                    </div>
+
+                </section>
+
+
+                <!-- GUARDIAN CARD -->
+                <section class="side-card">
+
+                    <div class="side-card-heading">
+                        <i data-lucide="users"></i>
+                        <h3>Parent / Guardian</h3>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Guardian Name</label>
+                        <p>{{ selected_student.guardian_name }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Relationship</label>
+                        <p>{{ selected_student.guardian_relationship }}</p>
+                    </div>
+
+                    <div class="side-field">
+                        <label>Contact Number</label>
+                        <p>{{ selected_student.guardian_contact }}</p>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    {% else %}
+
+    <!-- ==================================
+         STUDENT DIRECTORY VIEW
+    =================================== -->
+
+    <main class="main-container directory-page">
+
+        <section class="directory-intro">
+
+            <div>
+                <span class="eyebrow">RECORD MANAGEMENT</span>
+                <h1>Student Directory</h1>
+                <p>View and manage student information and enrollment records.</p>
+            </div>
+
+            <div class="total-students">
+                <span class="total-number">{{ students|length|stringformat:"02d" }}</span>
+                <span class="total-label">TOTAL STUDENTS</span>
+            </div>
+
+        </section>
+
+
+        <!-- DIRECTORY TOOLBAR -->
+        <section class="directory-toolbar">
+
+            <div class="toolbar-title">
+                <h2>All Students</h2>
+                <span>{{ students|length }} records</span>
+            </div>
+
+            <div class="directory-search">
+                <i data-lucide="search"></i>
+                <input
+                    type="text"
+                    id="studentSearch"
+                    placeholder="Search by name or student ID..."
+                    autocomplete="off"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT TABLE -->
+        <section class="table-container">
+
+            <div class="student-table table-header">
+                <span>STUDENT</span>
+                <span>STUDENT ID</span>
+                <span>GRADE LEVEL</span>
+                <span>STRAND</span>
+                <span>SECTION</span>
+                <span>STATUS</span>
+                <span></span>
+            </div>
+
+
+            <div id="studentList">
+
+                {% for student in students %}
+
+                <a
+                    href="?student={{ student.id }}"
+                    class="student-table student-row"
+                    data-name="{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}"
+                    data-id="{{ student.student_id }}"
+                >
+
+                    <div class="table-student-name">
+                        <div class="table-avatar">
+                            {{ student.first_name|slice:":1" }}{{ student.last_name|slice:":1" }}
+                        </div>
+
+                        <div>
+                            <h3>
+                                {{ student.first_name }}
+                                {{ student.last_name }}
+                            </h3>
+                            <p>{{ student.email }}</p>
+                        </div>
+                    </div>
+
+                    <span class="table-id">{{ student.student_id }}</span>
+
+                    <span>{{ student.grade_level }}</span>
+
+                    <span>{{ student.strand }}</span>
+
+                    <span>{{ student.section }}</span>
+
+                    <span>
+                        <span class="table-status
+                            {% if student.enrollment_status == 'Enrolled' %}
+                                enrolled
+                            {% else %}
+                                pending
+                            {% endif %}
+                        ">
+                            {{ student.enrollment_status }}
+                        </span>
+                    </span>
+
+                    <span class="row-arrow">
+                        <i data-lucide="chevron-right"></i>
+                    </span>
+
+                </a>
+
+                {% empty %}
+
+                <div class="empty-directory">
+                    <i data-lucide="users"></i>
+                    <h3>No student records yet</h3>
+                    <p>Student records will appear here.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="no-results" id="noSearchResults">
+                <i data-lucide="search-x"></i>
+                <p>No matching students found.</p>
+            </div>
+
+        </section>
+
+
+        <div class="directory-note">
+            <span>PELEC / STUDENT RECORD MANAGEMENT</span>
+            <span>ACADEMIC YEAR 2026–2027</span>
+        </div>
+
+    </main>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <span>PELEC ONLINE ENROLLMENT SYSTEM</span>
+        <span>STUDENT INFORMATION MANAGEMENT</span>
+    </footer>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const searchInput = document.getElementById('studentSearch');
+
+    if (!searchInput) return;
+
+    const studentRows = document.querySelectorAll('.student-row');
+    const noResults = document.getElementById('noSearchResults');
+
+    noResults.style.display = 'none';
+
+    searchInput.addEventListener('input', function () {
+
+        const value = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        studentRows.forEach(function (row) {
+
+            const name = row.dataset.name.toLowerCase();
+            const id = row.dataset.id.toLowerCase();
+
+            const matches = name.includes(value) || id.includes(value);
+
+            row.style.display = matches ? 'grid' : 'none';
+
+            if (matches) visibleCount++;
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? 'flex' : 'none';
+
+    });
+
+});
+</script>
+{% endblock %}
